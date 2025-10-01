@@ -6,9 +6,20 @@ public class Pizza {
     private Boolean isVeg;
     private String bill;
 
+    private boolean extraCheeseAdded = false;
+    private boolean extraToppingsAdded = false;
+    private boolean paperBagAdded = false;
+    private boolean isBillGenerated = false;
+
     public Pizza(Boolean isVeg){
         this.isVeg = isVeg;
-        // your code goes here
+        if(isVeg == true) {
+            this.price = 300;
+        }
+        else {
+            this.price = 400;
+        }
+        this.bill = "Base Price Of The Pizza: " + this.price;
     }
 
     public int getPrice(){
@@ -16,19 +27,50 @@ public class Pizza {
     }
 
     public void addExtraCheese(){
-        // your code goes here
+        if(!extraCheeseAdded) {
+            this.price += 80;
+            extraCheeseAdded = true;
+        }
     }
 
     public void addExtraToppings(){
-        // your code goes here
+        if(!extraToppingsAdded) {
+            if(isVeg == true) {
+                price += 70;
+            }
+            else {
+                price += 120;
+            }
+            extraToppingsAdded = true;
+        }
+
     }
 
     public void addTakeaway(){
-        // your code goes here
+        if(!paperBagAdded) {
+            this.price += 20;
+            paperBagAdded = true;
+        }
     }
 
     public String getBill(){
-        // your code goes here
+        if(!isBillGenerated) {
+            if(extraCheeseAdded) {
+                this.bill += "\nExtra Cheese Added: 80";
+            }
+            if(extraToppingsAdded) {
+                if (isVeg) {
+                    this.bill += "\nExtra Toppings Added: 70";
+                } else {
+                    this.bill += "\nExtra Toppings Added: 120";
+                }
+            }
+            if(paperBagAdded) {
+                this.bill += "\nPaperbag Added: 20";
+            }
+            isBillGenerated = true;
+        }
+        this.bill+="\nTotal Price: "+this.price;
         return this.bill;
     }
 }
